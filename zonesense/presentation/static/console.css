@@ -90,10 +90,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
 /* Full-card 4-status zone coloring (FR6, NFR9 - WCAG AA) */
 .zone-card.st-normal{background:linear-gradient(180deg,#bbf7d0 0%,#dcfce7 100%)!important;border:2px solid #059669!important;box-shadow:0 4px 14px rgba(5,150,105,0.16)!important}
-.zone-card.st-normal .sensor-tile,.zone-card.st-normal .zone-metric,.zone-card.st-normal .reading-box{background:rgba(255,255,255,0.78)!important;border-color:#6ee7b7!important}
+.zone-card.st-normal .sensor-tile,.zone-card.st-normal .zone-metric,.zone-card.st-normal .reading-box,.zone-card.st-normal .zone-metrics>div{background:rgba(255,255,255,0.82)!important;border-color:#6ee7b7!important}
 .zone-card.st-warning{background:linear-gradient(180deg,#fde68a 0%,#fef3c7 100%)!important;border:2px solid #d97706!important;box-shadow:0 4px 14px rgba(217,119,6,0.18)!important}
-.zone-card.st-warning .sensor-tile,.zone-card.st-warning .zone-metric,.zone-card.st-warning .reading-box{background:rgba(255,255,255,0.78)!important;border-color:#fcd34d!important}
+.zone-card.st-warning .sensor-tile,.zone-card.st-warning .zone-metric,.zone-card.st-warning .reading-box,.zone-card.st-warning .zone-metrics>div{background:rgba(255,255,255,0.82)!important;border-color:#fcd34d!important}
 .zone-card.st-critical{background:linear-gradient(180deg,#fecdd3 0%,#ffe4e6 100%)!important;border:2px solid #e11d48!important;box-shadow:0 4px 14px rgba(225,29,72,0.18)!important}
-.zone-card.st-critical .sensor-tile,.zone-card.st-critical .zone-metric,.zone-card.st-critical .reading-box{background:rgba(255,255,255,0.78)!important;border-color:#fda4af!important}
+.zone-card.st-critical .sensor-tile,.zone-card.st-critical .zone-metric,.zone-card.st-critical .reading-box,.zone-card.st-critical .zone-metrics>div{background:rgba(255,255,255,0.82)!important;border-color:#fda4af!important}
 .zone-card.st-unavailable{background:linear-gradient(180deg,#cbd5e1 0%,#e2e8f0 100%)!important;border:2px solid #475569!important;box-shadow:0 4px 14px rgba(71,85,105,0.16)!important}
-.zone-card.st-unavailable .sensor-tile,.zone-card.st-unavailable .zone-metric,.zone-card.st-unavailable .reading-box{background:rgba(255,255,255,0.78)!important;border-color:#94a3b8!important}
+.zone-card.st-unavailable .sensor-tile,.zone-card.st-unavailable .zone-metric,.zone-card.st-unavailable .reading-box,.zone-card.st-unavailable .zone-metrics>div{background:rgba(255,255,255,0.82)!important;border-color:#94a3b8!important}
