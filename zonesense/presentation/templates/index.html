@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf7f0">
+  <meta name="description" content="ZoneSense monitors indoor conditions, estimates HVAC energy consumption and supports human-approved environmental control.">
+  <title>ZoneSense | Know your building. Room by room.</title>
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/fonts.css">
+  <link rel="stylesheet" href="/static/landing.css?v=12">
+</head>
+<body>
+<a class="skip-link" href="#home">Skip to content</a>
+<main id="landing-view" class="living-site">
+  <header class="living-nav">
+    <a class="living-brand" href="/" aria-label="ZoneSense home"><img src="/static/logo.svg" alt="" width="41" height="41"><span>ZoneSense<span class="brand-accent">.</span></span></a>
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="living-links" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="living-links" id="living-links" aria-label="Primary navigation">
+      <a href="#platform">Platform</a><a href="#intelligence">Analytics</a><a href="#digital-twin">Digital twin</a><a href="#control">Control</a>
+    </nav>
+    <a class="living-button nav-cta" href="/dashboard">Dashboard <span aria-hidden="true">&#8599;</span></a>
+  </header>
+
+  <section class="living-hero" id="home" aria-labelledby="hero-title">
+    <div class="hero-photo">
+      <picture><source media="(max-width:760px)" srcset="/static/architecture/campus-small.webp"><img class="hero-image" src="/static/architecture/campus.webp" width="1672" height="941" alt="Illustrative contemporary university campus with limestone and glass facade" fetchpriority="high" decoding="async"></picture>
+    </div>
+    <div class="hero-wash"></div>
+    <div class="hero-content">
+      <h1 id="hero-title"><span class="hero-line">Know your</span><span class="hero-line">building.</span><em class="hero-line">Room by room.</em></h1>
+      <p>See indoor conditions, understand HVAC energy use and take control of every monitored space.</p>
+      <div class="hero-actions"><a class="living-button" href="/dashboard">Explore dashboard <span aria-hidden="true">&#8599;</span></a><a class="living-text-link" href="#platform">Discover ZoneSense <span aria-hidden="true">&#8595;</span></a></div>
+    </div>
+    <div class="hero-data" aria-label="Illustrative temperature and air quality readings">
+      <div class="hero-measure measure-temp"><div><span>Temperature</span><strong>23.4<small>&deg;C</small></strong></div><svg viewBox="0 0 76 34" aria-hidden="true"><path d="M1 26Q11 10 22 18T43 11T65 15L75 4" fill="none" stroke="#ad4c6e" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="hero-measure measure-air"><div><span>CO<sub>2</sub> level</span><strong>680<small> ppm</small></strong></div><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#e8d8a2" fill="none" stroke-width="3"/><circle cx="19" cy="19" r="17" pathLength="100" stroke="#c49b36" stroke-dasharray="68 100" fill="none" stroke-width="3" transform="rotate(-90 19 19)" stroke-linecap="round"/></svg></div>
+      <span class="sample-note hero-sample">Illustrative readings</span>
+    </div>
+    <a class="hero-scroll" href="#platform" aria-label="Scroll to platform"><span></span></a>
+  </section>
+  <div class="living-stats" aria-label="ZoneSense capabilities">
+    <div><strong data-count="20">20</strong><span>Monitored zones</span></div>
+    <div><strong data-count="4" data-pad="2">04</strong><span>Sensor types</span></div>
+    <div><strong>2D</strong><span>Digital twin</span></div>
+    <div><strong data-count="100" data-suffix="%">100%</strong><span>Approval-gated HVAC</span></div>
+  </div>
+
+  <section class="living-section platform-section" id="platform">
+    <div class="section-intro reveal">
+      <h2>See what every<br><em>room needs.</em></h2>
+      <p>Four environmental measurements, one clear view of the building. Select a sensor to explore the conditions that influence comfort.</p>
+    </div>
+    <div class="sensor-experience reveal">
+      <div class="sensor-photo">
+        <img id="sensor-photo-library" class="sensor-image active" src="/static/architecture/library.webp" width="768" height="512" loading="lazy" decoding="async" alt="Sunlit university library with wood shelves and quiet reading spaces">
+        <img id="sensor-photo-laboratory" class="sensor-image" src="/static/architecture/laboratory.webp" width="768" height="512" loading="lazy" decoding="async" alt="Contemporary computer science laboratory with glazed walls">
+        <div class="sensor-photo-overlay"><span id="sensor-illustration-name">Library reading room</span><span class="sample-note">Illustrative</span></div>
+        <div class="sensor-photo-reading" aria-live="polite"><span id="sensor-photo-label">Temperature</span><strong id="sensor-photo-value">23.4&deg;C</strong><span id="sensor-photo-description">Thermal comfort</span></div>
+      </div>
+      <div class="sensor-options" aria-label="Environmental measurements">
+        <button type="button" class="sensor-select active" data-sensor="temperature" aria-pressed="true">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M15 21V7a4 4 0 0 1 8 0v14a8 8 0 1 1-8 0Z"/><path d="M19 12v15"/><circle cx="19" cy="27" r="2"/></svg>
+          <span class="sensor-copy"><strong>Temperature</strong><small>Maintain thermal comfort.</small></span><span class="sensor-number">23.4&deg;<small>C</small></span>
+        </button>
+        <button type="button" class="sensor-select" data-sensor="co2" aria-pressed="false">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="6"/><circle cx="18" cy="18" r="12"/><path d="M18 2v4M18 30v4M2 18h4M30 18h4"/></svg>
+          <span class="sensor-copy"><strong>Air quality</strong><small>Identify elevated CO<sub>2</sub> levels.</small></span><span class="sensor-number">680<small> ppm</small></span>
+        </button>
+        <button type="button" class="sensor-select" data-sensor="humidity" aria-pressed="false">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3C13 11 7 17 7 23a11 11 0 0 0 22 0c0-6-6-12-11-20Z"/><path d="M11 23q7-5 14 0"/></svg>
+          <span class="sensor-copy"><strong>Humidity</strong><small>Find overly dry or humid rooms.</small></span><span class="sensor-number">48<small>%</small></span>
+        </button>
+        <button type="button" class="sensor-select" data-sensor="sound" aria-pressed="false">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 15v6M9 9v18M14 4v28M19 11v14M24 6v24M29 13v10M34 16v4"/></svg>
+          <span class="sensor-copy"><strong>Sound levels</strong><small>Detect noise without recording audio.</small></span><span class="sensor-number">42<small> dB</small></span>
+        </button>
+        <p class="inline-sample">Values are examples. Actual readings appear in the dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="living-section analytics-section" id="intelligence">
+    <div class="section-intro reveal"><h2>Understand your data.<br><em>At a glance.</em></h2><p>Compare zones, identify unusual readings and follow the overall comfort of the building with visual analytics.</p></div>
+    <div class="analytics-grid reveal chart-reveal">
+      <article class="editorial-chart cone-panel">
+        <header><h3>Environmental load</h3><span>By zone</span></header>
+        <svg class="cone-chart" viewBox="0 0 630 300" role="img" aria-label="Illustrative paired cone chart of CO2 and sound levels across six zones">
+          <defs><linearGradient id="cone-rose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4b5ca"/><stop offset=".58" stop-color="#d45f89"/><stop offset="1" stop-color="#913455"/></linearGradient><linearGradient id="cone-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9e4a2"/><stop offset=".6" stop-color="#d8aa42"/><stop offset="1" stop-color="#98711c"/></linearGradient></defs>
+          <g stroke="#e7d9d6" stroke-dasharray="3 5"><path d="M36 62H594M36 112H594M36 162H594M36 212H594"/></g>
+          <path d="M36 246H594l13-12H49Z" fill="#f4eae5" stroke="#e8d9d3"/>
+          <g class="cone-bars" fill="url(#cone-gold)">
+            <path d="M104 145 80 237H128Z"/><path d="M194 127 170 237H218Z"/><path d="M284 120 260 237H308Z"/><path d="M374 140 350 237H398Z"/><path d="M464 66 440 237H488Z"/><path d="M554 133 530 237H578Z"/>
+          </g>
+          <g class="cone-bars" fill="url(#cone-rose)">
+            <path d="M84 157 61 245H107Z"/><path d="M174 38 151 245H197Z"/><path d="M264 146 241 245H287Z"/><path d="M354 119 331 245H377Z"/><path d="M444 160 421 245H467Z"/><path d="M534 130 511 245H557Z"/>
+          </g>
+          <g font-size="12" font-family="sans-serif" fill="#857267" text-anchor="middle"><text x="94" y="275">Z01</text><text x="184" y="275">Z02</text><text x="274" y="275">Z03</text><text x="364" y="275">Z04</text><text x="454" y="275">Z05</text><text x="544" y="275">Z06</text></g>
+        </svg>
+        <div class="chart-key"><span><i class="key-rose"></i>CO<sub>2</sub> load</span><span><i class="key-gold"></i>Sound level</span></div>
+      </article>
+      <article class="editorial-chart health-panel">
+        <header><h3>Building comfort</h3></header>
+        <div class="health-gauge"><svg viewBox="0 0 240 133" role="img" aria-label="Example comfort index of 86 out of 100"><path d="M30 108A90 90 0 0 1 210 108" fill="none" stroke="#ebdedb" stroke-width="17" stroke-linecap="round"/><path class="gauge-animate" d="M30 108A90 90 0 0 1 210 108" pathLength="100" fill="none" stroke="#b64b72" stroke-width="17" stroke-linecap="round" stroke-dasharray="86 100"/></svg><div class="gauge-value"><strong data-count="86">86</strong><span>/ 100</span></div></div>
+        <p>Comfort index</p>
+      </article>
+      <article class="editorial-chart thermal-panel">
+        <header><h3>Thermal comfort</h3><span>&deg;C</span></header>
+        <div class="thermal-bands"><div><span>Z01</span><i><b style="--point:45%"></b></i><strong>23&deg;</strong></div><div><span>Z02</span><i><b style="--point:77%;--dot:#b98b31"></b></i><strong>28&deg;</strong></div><div><span>Z03</span><i><b style="--point:36%"></b></i><strong>22&deg;</strong></div><div><span>Z04</span><i><b style="--point:52%"></b></i><strong>24&deg;</strong></div></div>
+        <div class="chart-key"><span><i class="key-band"></i>Target range</span></div>
+      </article>
+      <article class="editorial-chart wave-panel">
+        <header><h3>Environmental readings</h3><div class="chart-key"><span><i class="key-rose"></i>CO<sub>2</sub></span><span><i class="key-gold"></i>Humidity</span></div></header>
+        <svg viewBox="0 0 830 160" role="img" aria-label="Illustrative comparison of carbon dioxide and humidity across zones">
+          <defs><linearGradient id="wave-rose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e99ab6" stop-opacity=".65"/><stop offset="1" stop-color="#f9e5ec" stop-opacity=".1"/></linearGradient><linearGradient id="wave-gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eac65f" stop-opacity=".5"/><stop offset="1" stop-color="#f9edc3" stop-opacity=".08"/></linearGradient></defs>
+          <g stroke="#e8ded9" stroke-dasharray="4 5"><path d="M14 22H816M14 58H816M14 94H816M14 130H816"/></g>
+          <path class="wave-fill" d="M14 98C90 104 125 62 180 76S285 110 340 72 435 54 500 82 597 103 660 57 760 76 816 38V130H14Z" fill="url(#wave-gold)"/>
+          <path class="wave-line" d="M14 98C90 104 125 62 180 76S285 110 340 72 435 54 500 82 597 103 660 57 760 76 816 38" pathLength="1" fill="none" stroke="#bf9332" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="wave-fill" d="M14 110C70 105 115 8 180 30S270 99 340 64 430 104 500 54 610 21 660 58 755 42 816 17V130H14Z" fill="url(#wave-rose)"/>
+          <path class="wave-line" d="M14 110C70 105 115 8 180 30S270 99 340 64 430 104 500 54 610 21 660 58 755 42 816 17" pathLength="1" fill="none" stroke="#b64b72" stroke-width="3" stroke-linecap="round"/>
+          <g font-size="11" fill="#857267" font-family="sans-serif"><text x="14" y="151">Z01</text><text x="178" y="151">Z02</text><text x="338" y="151">Z03</text><text x="498" y="151">Z04</text><text x="658" y="151">Z05</text><text x="794" y="151">Z06</text></g>
+        </svg>
+      </article>
+    </div>
+    <p class="inline-sample chart-caption">Illustrative chart data.</p>
+  </section>
+  <section class="twin-chapter" id="digital-twin">
+    <div class="twin-sticky">
+      <div class="twin-top reveal"><h2>A building,<br><em>in layers.</em></h2><p>Move from the whole building to a single floor. Select a level to see its conditions, energy estimate and monitored rooms.</p></div>
+      <div class="twin-experience reveal">
+        <div class="twin-model">
+          <svg id="living-building" class="living-building" viewBox="0 0 700 610" role="group" aria-label="Interactive illustrative exploded three-floor building">
+            <defs>
+              <linearGradient id="slab-face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ddadbb"/><stop offset="1" stop-color="#b88095"/></linearGradient>
+              <linearGradient id="slab-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf3"/><stop offset="1" stop-color="#f1dce2"/></linearGradient>
+              <linearGradient id="slab-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6d6"/><stop offset="1" stop-color="#e1b95e"/></linearGradient>
+              <pattern id="model-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#bf97a4" stroke-opacity=".11"/></pattern>
+              <g id="slab">
+                <path d="M100 295 350 167 600 295 350 423Z" fill="url(#slab-top)" stroke="#b58b9b" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M100 295 350 423 350 439 100 311Z" fill="url(#slab-face)" stroke="#ad7d91" stroke-width="1.3"/>
+                <path d="M350 423 600 295 600 311 350 439Z" fill="#c08ba0" stroke="#ad7d91" stroke-width="1.3"/>
+                <path d="M225 231 475 359M225 359 475 231" stroke="#c59eaa" stroke-width="1.6"/>
+                <path d="M162 263 412 391M287 199 537 327M162 327 412 199M287 391 537 263" stroke="#d6b8c3" stroke-width=".7" stroke-dasharray="4 5"/>
+                <path d="M108 295 350 174 592 295 350 416Z" fill="none" stroke="#fff" stroke-opacity=".8"/>
+              </g>
+              <g id="room-highlight"><path d="M225 231 350 167 475 231 350 295Z" fill="#efbecf" stroke="#be7892" stroke-width="1.5"/><path d="M350 295 475 231 600 295 475 359Z" fill="#f5e8d8" stroke="#c8a86b" stroke-width="1.5"/></g>
+            </defs>
+            <rect x="0" y="0" width="700" height="610" fill="url(#model-grid)"/>
+            <ellipse cx="350" cy="531" rx="250" ry="54" fill="#bc8e9e" opacity=".08"/>
+            <g class="twin-guides" stroke="#b58b9b" stroke-width="1.3" stroke-dasharray="4 7" opacity=".5"><path d="M100 171V425M350 44V310M600 171V425M350 299V550"/></g>
+            <g class="floor-layer" data-floor="ground" tabindex="0" role="button" aria-label="Select ground floor" aria-pressed="false" style="--shift:120px">
+              <use href="#slab"/>
+              <path class="floor-outline" d="M100 295 350 167 600 295 350 423Z" fill="none" stroke="#a8476b" stroke-width="3"/>
+              <path d="M100 295 225 231 350 295 225 359Z" fill="#f1d3da" stroke="#b88a9d"/>
+              <path d="M225 359 350 295 475 359 350 423Z" fill="#efd8c3" stroke="#c8a86b"/>
+              <path d="M149 295 199 270 249 295 199 320Z" fill="#fffaf5" stroke="#c6a3ae"/>
+              <text x="221" y="301" fill="#6e4558" font-size="15" font-family="sans-serif" font-weight="700">Lobby</text>
+              <text x="360" y="374" fill="#6e4558" font-size="13" font-family="sans-serif">Reception</text>
+              <circle cx="199" cy="295" r="5" fill="#b94e74" stroke="#fff" stroke-width="2"/>
+            </g>
+            <g class="floor-layer" data-floor="first" tabindex="0" role="button" aria-label="Select first floor" aria-pressed="false" style="--shift:0px">
+              <use href="#slab"/><use href="#room-highlight"/>
+              <path class="floor-outline" d="M100 295 350 167 600 295 350 423Z" fill="none" stroke="#a8476b" stroke-width="3"/>
+              <g stroke="#b68c9e" fill="#fff9f1"><path d="M278 237 309 222 341 238 310 254Z"/><path d="M331 211 362 196 394 212 363 228Z"/><path d="M329 264 360 249 392 265 361 281Z"/></g>
+              <text x="292" y="208" fill="#6e4558" font-size="13" font-family="sans-serif" font-weight="700">Library</text><text x="450" y="310" fill="#86682b" font-size="13" font-family="sans-serif">Study</text>
+              <circle cx="306" cy="238" r="5" fill="#b94e74" stroke="#fff" stroke-width="2"/>
+            </g>
+            <g class="floor-layer active" data-floor="second" tabindex="0" role="button" aria-label="Select second floor" aria-pressed="true" style="--shift:-120px">
+              <use href="#slab"/>
+              <path d="M225 231 350 167 475 231 350 295Z" fill="#edc3d1" stroke="#c3869e" stroke-width="1.5"/>
+              <path d="M350 295 475 231 600 295 475 359Z" fill="url(#slab-gold)" stroke="#c29a46" stroke-width="1.5"/>
+              <path class="floor-outline" d="M100 295 350 167 600 295 350 423Z" fill="none" stroke="#a8476b" stroke-width="3"/>
+              <g stroke="#a5798d" fill="#fff9f5"><path d="M275 231 312 213 338 226 301 245Z"/><path d="M320 207 357 189 383 202 346 221Z"/><path d="M321 253 358 235 384 248 347 267Z"/></g>
+              <g stroke="#ac8a44" fill="#f7e6b5"><path d="M410 287 465 259 482 268 427 297Z"/><path d="M439 304 494 276 511 285 456 314Z"/><path d="M468 321 523 293 540 302 485 331Z"/></g>
+              <text x="316" y="204" fill="#6e4558" font-size="13" font-family="sans-serif" font-weight="700">Lab</text><text x="465" y="344" fill="#86682b" font-size="13" font-family="sans-serif">Lecture</text>
+              <circle cx="301" cy="233" r="5" fill="#ad365e" stroke="#fff" stroke-width="2"/><circle cx="489" cy="300" r="5" fill="#b48727" stroke="#fff" stroke-width="2"/>
+            </g>
+          </svg>
+          <div class="model-caption"><span>Axonometric building model</span><span>Illustrative &middot; Not to scale</span></div>
+        </div>
+        <div class="twin-detail">
+          <div class="floor-selector" aria-label="Select floor">
+            <button type="button" class="floor-select active" data-floor-select="second" aria-pressed="true">Floor 02 <span>Laboratory / lecture</span></button>
+            <button type="button" class="floor-select" data-floor-select="first" aria-pressed="false">Floor 01 <span>Library / study</span></button>
+            <button type="button" class="floor-select" data-floor-select="ground" aria-pressed="false">Ground <span>Lobby / reception</span></button>
+          </div>
+          <div class="floor-info" aria-live="polite">
+            <div class="floor-info-head"><h3 id="floor-info-title">Floor 02</h3><span id="floor-info-status" class="floor-status status-watch">Needs attention</span></div>
+            <div class="floor-readings">
+              <div><span>Temperature</span><strong id="floor-temp">27.6&deg;C</strong></div><div><span>CO<sub>2</sub></span><strong id="floor-co2">1,180 ppm</strong></div><div><span>Humidity</span><strong id="floor-hum">43%</strong></div><div><span>Energy est.</span><strong id="floor-energy">4.20 kWh</strong></div>
+            </div>
+            <p id="floor-description">Two monitored spaces. Review elevated readings in the lecture theatre.</p>
+          </div>
+          <a href="/dashboard/twin" class="living-text-link">Open the live digital twin <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="living-section energy-section" id="energy">
+    <div class="energy-editorial reveal">
+      <div class="energy-copy"><h2>Use energy<br><em>with intention.</em></h2><p>Compare estimated HVAC consumption, rated power and active runtime. See which zones may be using more energy than they need.</p>
+        <div class="energy-estimate"><div class="energy-ring"><svg viewBox="0 0 180 180" role="img" aria-label="Illustrative 72 percent efficiency"><circle cx="90" cy="90" r="71" fill="none" stroke="#efe1e2" stroke-width="17"/><circle class="energy-arc" cx="90" cy="90" r="71" fill="none" stroke="#c35d85" stroke-width="17" pathLength="100" stroke-dasharray="72 100" stroke-linecap="round" transform="rotate(-90 90 90)"/><circle class="energy-arc-secondary" cx="90" cy="90" r="71" fill="none" stroke="#e5be5b" stroke-width="17" pathLength="100" stroke-dasharray="14 100" stroke-dashoffset="-75" stroke-linecap="round" transform="rotate(-90 90 90)"/></svg><div><strong><span data-count="72">72</span>%</strong><small>Efficiency</small></div></div>
+          <div class="energy-legend"><div><i class="key-rose"></i><span>Efficient active</span><b>72%</b></div><div><i class="key-gold"></i><span>Potential waste</span><b>14%</b></div><div><i class="key-blush"></i><span>Idle / standby</span><b>14%</b></div><small>Illustrative estimated runtime mix</small></div>
+        </div>
+        <a href="/dashboard/twin" class="living-text-link">Explore digital twin &amp; energy <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      <div class="energy-photo"><img src="/static/architecture/laboratory.webp" alt="Sunlit computer science laboratory with glass walls and efficient contemporary lighting" width="768" height="512" loading="lazy" decoding="async"><div class="energy-overlay"><div><span>Estimated HVAC use</span><strong>13.74<small> kWh</small></strong></div><div class="energy-mini-bars" aria-hidden="true"><i style="--h:32%"></i><i style="--h:77%"></i><i style="--h:19%"></i><i style="--h:96%"></i><i style="--h:23%"></i><i style="--h:61%"></i></div><small>Illustrative energy data</small></div></div>
+    </div>
+  </section>
+
+  <section class="living-section control-section" id="control">
+    <div class="section-intro reveal"><h2>Technology assists.<br><em>People decide.</em></h2><p>ZoneSense never issues a live HVAC command without an authorized resident's approval.</p></div>
+    <div class="control-experience reveal">
+      <div class="control-steps" aria-label="HVAC decision workflow">
+        <button type="button" class="control-step active" data-step="detect" aria-pressed="true"><span>01</span><strong>Detect</strong><small>Evaluate a reading</small></button>
+        <button type="button" class="control-step" data-step="recommend" aria-pressed="false"><span>02</span><strong>Recommend</strong><small>Propose an action</small></button>
+        <button type="button" class="control-step" data-step="approve" aria-pressed="false"><span>03</span><strong>Approve</strong><small>Review the decision</small></button>
+        <button type="button" class="control-step" data-step="record" aria-pressed="false"><span>04</span><strong>Record</strong><small>Retain an audit trail</small></button>
+      </div>
+      <div class="control-detail">
+        <div class="control-explanation"><h3 id="control-title">A reading exceeds its threshold.</h3><p id="control-description">Temperature, CO<sub>2</sub>, humidity and sound are evaluated against configured limits. An abnormal reading creates a prioritized alert.</p><a href="/dashboard/alerts" class="living-text-link">View alerts and decisions <span aria-hidden="true">&#8599;</span></a></div>
+        <div class="control-visual" id="control-visual" aria-live="polite">
+          <div class="decision-preview"><div class="decision-preview-head"><span>Computer science laboratory</span><span class="decision-severity">Critical</span></div><strong>1,620 <small>ppm</small></strong><div class="decision-bar"><i></i><em></em></div><div class="decision-scale"><span>Normal</span><span>Warning</span><span>Critical</span></div><p>CO<sub>2</sub> exceeds the configured 1,500 ppm critical threshold.</p></div>
+        </div>
+      </div>
+      <p class="inline-sample">Example decision workflow. No live command is sent from this page.</p>
+    </div>
+  </section>
+
+  <section class="living-section roles-section" id="workspace">
+    <div class="section-intro reveal"><h2>Two roles.<br><em>One building.</em></h2><p>Choose the workspace designed around your responsibilities.</p></div>
+    <div class="role-grid">
+      <article class="role-editorial reveal"><div class="role-photo"><img src="/static/architecture/resident.webp" alt="Campus resident seated beside a sunlit window overlooking the courtyard" width="768" height="512" loading="lazy" decoding="async"></div><div class="role-copy"><h3>Building resident</h3><p>Monitor rooms, manage thresholds, review proposed control actions and explore isolated simulations.</p><a href="/login?role=resident" class="living-text-link">Try resident dashboard <span aria-hidden="true">&#8599;</span></a></div></article>
+      <article class="role-editorial reveal"><div class="role-photo"><img src="/static/architecture/technician.webp" alt="Facilities technician using a tablet beside campus HVAC equipment" width="768" height="512" loading="lazy" decoding="async"></div><div class="role-copy"><h3>HVAC technician</h3><p>Investigate environmental incidents, inspect readings and record maintenance work.</p><a href="/login?role=technician" class="living-text-link">Try technician dashboard <span aria-hidden="true">&#8599;</span></a></div></article>
+    </div>
+  </section>
+
+  <section class="living-section privacy-section" id="privacy">
+    <div class="section-intro reveal"><h2>Built around<br><em>responsibility.</em></h2><p>Control, privacy and a traceable record of decisions.</p></div>
+    <div class="privacy-grid reveal">
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 34 10v10c0 9-14 16-14 16S6 29 6 20V10Z"/><path d="m14 20 4 4 8-10"/></svg><h3>Privacy</h3><p>Acoustic monitoring stores numerical sound levels, never conversations or recordings.</p></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29 20 8l11 21Zm11-13v7"/><circle cx="20" cy="26" r="1"/></svg><h3>Safe simulation</h3><p>Test candidate actions in isolation without changing operational sensor history or sending commands.</p></article>
+      <article><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="6" width="20" height="28" rx="3"/><path d="M15 15h10M15 21h10M15 27h6"/></svg><h3>Accountability</h3><p>Role-based permissions and retained audit history keep decisions attributable.</p></article>
+    </div>
+  </section>
+
+  <section class="living-section faq-section" id="questions">
+    <div class="faq-heading reveal"><h2>Good to<br><em>know.</em></h2></div>
+    <div class="faq-list reveal">
+      <details open><summary>What does ZoneSense monitor?</summary><p>Temperature, carbon dioxide, humidity and numerical sound levels for up to 20 configured zones in a single building.</p></details>
+      <details><summary>Does it automatically control HVAC?</summary><p>No. It proposes actions for eligible environmental conditions, and a live command requires approval from an authorized building resident.</p></details>
+      <details><summary>Are energy readings measured directly?</summary><p>Energy use is estimated from rated HVAC power and recorded runtime. It is not metered consumption.</p></details>
+      <details><summary>What happens in simulation mode?</summary><p>Residents can preview candidate actions or threshold rules in an isolated workspace without sending live commands or altering operational sensor records.</p></details>
+    </div>
+  </section>
+
+  <section class="living-cta" id="sign-in">
+    <img src="/static/architecture/atrium.webp" alt="Golden sunlight across a contemporary campus atrium" width="1672" height="941" loading="lazy" decoding="async">
+    <div class="cta-shade"></div>
+    <div class="cta-content reveal"><h2>Find your<br><em>comfort zone.</em></h2><p>Explore ZoneSense and see your building in a different light.</p><a class="living-button" href="/dashboard">Open dashboard <span aria-hidden="true">&#8599;</span></a></div>
+  </section>
+  <footer class="living-footer">
+    <a class="living-brand" href="/"><img src="/static/logo.svg" width="38" height="38" alt=""><span>ZoneSense<span class="brand-accent">.</span></span></a>
+    <span>Environmental monitoring &amp; human-supervised HVAC.</span><span>Effat University / CS3151</span><a href="#home" class="living-text-link">Back to top <span aria-hidden="true">&#8593;</span></a>
+  </footer>
+</main>
+<script src="/static/landing.js?v=11" defer></script>
+</body>
+</html>

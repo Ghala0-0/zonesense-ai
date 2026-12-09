@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard | ZoneSense</title><link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/fonts.css">
+<link rel="stylesheet" href="/static/tokens.css?v=10"><link rel="stylesheet" href="/static/styles.css?v=10"><link rel="stylesheet" href="/static/console.css?v=11"></head>
+<body class="console-page" data-initial-view="{{ initial_view }}" data-user-role="{{ user_role }}">
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="app-shell">
+    <aside class="sidebar">
+      <a href="/" class="brand-lockup brand-link">
+        <img src="/static/logo.svg" alt="" width="42" height="42">
+        <span class="brand-title">ZoneSense</span>
+      </a>
+
+      <button id="quick-add-zone-btn" class="btn btn-coral btn-block resident-only" type="button">+ New Zone</button>
+
+      <nav class="sidebar-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-view="monitoring"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg><span>Overview</span><span id="nav-zones-count" class="nav-count">0</span></button>
+        <button class="nav-btn" data-view="insights" type="button"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h18M6 15l5-5 4 3 6-7m-5 0h5v5"/></svg><span>AI Insights</span></button>
+        <button class="nav-btn" data-view="twin"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5.5L12 13 2 7.5 12 2ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/></svg><span>Digital Twin &amp; Energy</span><span id="nav-waste-count" class="nav-count">0</span></button>
+        <button class="nav-btn" data-view="alerts"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 20H2L12 2ZM12 8v5"/><circle cx="12" cy="16.5" r=".7" fill="currentColor"/></svg><span>Alerts &amp; Decisions</span><span id="nav-pending-count" class="nav-count">0</span></button>
+        <button class="nav-btn" data-view="maintenance"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5a5 5 0 0 0-6 6l-5 5a2 2 0 0 0 3 3l5-5a5 5 0 0 0 6-6l-3 3-3-3 3-3Z"/></svg><span>Maintenance</span><span id="nav-maint-count" class="nav-count">0</span></button>
+        <button class="nav-btn resident-only" data-view="config"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2.5" fill="currentColor"/><circle cx="16" cy="12" r="2.5" fill="currentColor"/><circle cx="11" cy="19" r="2.5" fill="currentColor"/></svg><span>Thresholds &amp; Power</span></button>
+        <button class="nav-btn" data-view="audit"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Audit &amp; Simulator</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div id="user-avatar" class="user-avatar">ZS</div>
+          <div>
+            <div id="user-fullname" style="font-weight:700;font-size:0.84rem;">—</div>
+            <div id="user-role-chip" class="muted" style="font-size:0.72rem;text-transform:capitalize;">—</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-plum btn-sm btn-block">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="building-name">Effat Smart Academic Building</div>
+        <div class="topbar-right"><label class="sync-label">Updated <span id="last-sync">-</span></label><button id="refresh-now-btn" class="btn btn-soft btn-sm" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 8a8.5 8.5 0 1 0 .2 8M20 3v5h-5"/></svg> Refresh</button></div>
+      </header>
+      <main class="content">
+        <div class="workspace-heading"><h1 id="workspace-title">Overview</h1></div>
+        <section id="view-monitoring" class="dashboard-view{% if initial_view != 'monitoring' %} hidden{% endif %}">
+          <div id="kpi-strip" class="kpi-grid"></div>
+          <div class="overview-charts">
+            <article class="card chart-panel chart-comfort"><header class="card-head"><h2 class="card-title">Building comfort</h2></header><div class="comfort-body"><div id="comfort-gauge" class="gauge-wrap"></div><div id="comfort-breakdown" class="breakdown-list"></div></div></article>
+            <article class="card chart-panel chart-wave"><header class="card-head"><h2 class="card-title">CO&#8322; and humidity</h2><div class="chart-legend"><span class="chart-legend-item"><i class="chart-dot rose"></i>CO&#8322;</span><span class="chart-legend-item"><i class="chart-dot gold"></i>Humidity</span></div></header><div id="main-spline-chart" class="chart-space"></div></article>
+            <article class="card chart-panel chart-radar"><header class="card-head"><h2 class="card-title">Sensor balance</h2></header><div id="radar-chart" class="chart-space"></div></article>
+            <article class="card chart-panel chart-density"><header class="card-head"><h2 class="card-title">Sensor readings by zone</h2></header><div class="density-scroll"><div id="density-map" class="density-grid"></div></div><div class="status-legend"><span><i class="legend-swatch normal"></i>Normal</span><span><i class="legend-swatch warning"></i>Warning</span><span><i class="legend-swatch critical"></i>Critical</span><span><i class="legend-swatch unavailable"></i>Unavailable</span></div></article>
+            <article class="card chart-panel chart-peaks"><header class="card-head"><h2 class="card-title">Environmental load</h2><div class="chart-legend"><span class="chart-legend-item"><i class="chart-dot rose"></i>CO&#8322;</span><span class="chart-legend-item"><i class="chart-dot gold"></i>Sound</span></div></header><div id="cone-peaks-chart" class="chart-space"></div></article>
+            <article class="card chart-panel chart-thermal"><header class="card-head"><h2 class="card-title">Thermal comfort</h2><div class="chart-legend"><span class="chart-legend-item"><i class="chart-dot safe"></i>Configured range</span></div></header><div id="range-bullet-chart" class="chart-space"></div></article>
+          </div>
+          <div class="overview-secondary">
+            <article class="card"><header class="card-head"><h2 class="card-title">Pending approvals <span id="queue-count-label" class="inline-count">0</span></h2><button class="text-btn" data-view-jump="alerts">View all &#8594;</button></header><div id="dispatch-rail" class="alerts-rail"></div></article>
+            <article class="card"><header class="card-head"><h2 class="card-title">Recent activity</h2><button class="text-btn" data-view-jump="audit">Audit log &#8594;</button></header><div id="recent-activity-list" class="activity-list"></div></article>
+          </div>
+          <div class="section-toolbar"><h2>Zones</h2><div class="zone-controls"><input id="zone-search" class="search-input" type="search" placeholder="Search zones..." aria-label="Search zones"><div class="filter-group" aria-label="Zone status"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="critical">Critical</button><button class="filter-btn" data-filter="warning">Warning</button><button class="filter-btn" data-filter="unavailable">Unavailable</button><button class="filter-btn" data-filter="normal">Normal</button></div></div></div>
+          <div id="zone-grid" class="zone-grid"></div>
+        </section>
+
+        <section id="view-insights" class="dashboard-view{% if initial_view != 'insights' %} hidden{% endif %}">
+          <div class="forecast-workspace">
+            <article class="card forecast-panel">
+              <header class="card-head"><h2 class="card-title">Five-minute forecast</h2></header>
+              <div class="form-pair forecast-filters">
+                <div class="form-group"><label for="forecast-zone">Zone</label><select id="forecast-zone" class="form-control"></select></div>
+                <div class="form-group"><label for="forecast-measurement">Measurement</label><select id="forecast-measurement" class="form-control"><option value="co2">CO&#8322;</option><option value="temperature">Temperature</option><option value="humidity">Humidity</option><option value="sound_level">Sound level</option></select></div>
+              </div>
+              <p id="forecast-status" class="muted" role="status">Loading sensor history…</p>
+              <div id="forecast-visual" class="hidden">
+                <div id="forecast-chart"></div>
+                <div class="chart-legend forecast-legend"><span class="chart-legend-item"><i class="chart-dot gold"></i>Observed</span><span class="chart-legend-item"><i class="chart-dot rose"></i>Forecast</span><span class="chart-legend-item"><i class="chart-dot blush"></i>Approx. 95% prediction band</span></div>
+                <div class="table-wrap"><table><thead><tr><th scope="col">Ahead</th><th scope="col">Estimate</th><th scope="col">Prediction range</th><th scope="col">Threshold</th></tr></thead><tbody id="forecast-points"></tbody></table></div>
+              </div>
+            </article>
+            <article class="card forecast-guidance"><header class="card-head"><h2 class="card-title">Recommendation</h2></header><p id="forecast-recommendation" class="muted">Waiting for a forecast.</p><p id="forecast-action" class="hidden"></p><button id="forecast-preview" class="btn btn-sandbox-soft btn-sm hidden" type="button">Preview in Digital Twin</button></article>
+          </div>
+        </section>
+
+        <section id="view-twin" class="dashboard-view{% if initial_view != 'twin' %} hidden{% endif %}">
+          <div class="view-switch" aria-label="Digital twin sections"><button class="view-option active" data-twin-tab="map" type="button">Floor plan</button><button class="view-option" data-twin-tab="energy" type="button">Energy analytics</button></div>
+          <div id="twin-energy-kpis" class="kpi-grid twin-kpis"></div>
+          <div id="twin-map-page">
+            <div id="twin-sandbox-banner" class="sandbox-banner hidden" role="status"><div><strong>Simulation mode</strong><p>No live commands or sensor history changes.</p></div><button id="exit-sandbox-btn" class="btn btn-sandbox btn-sm" type="button">Exit simulation</button></div>
+            <div id="twin-layout" class="twin-layout">
+              <article class="card floor-panel">
+                <header class="card-head"><h2 class="card-title">Floor plan</h2><div class="panel-actions"><span id="twin-role-badge" class="muted hidden">Read-only</span><button id="toggle-sandbox-btn" class="btn btn-sandbox-soft btn-sm resident-only" type="button">What-if simulation</button></div></header>
+                <div class="floor-toolbar"><div id="twin-floor-tabs" class="floor-tabs"></div><span class="muted plan-note">Schematic plan · Not to scale</span></div>
+                <div id="twin-blueprint" class="blueprint-canvas"></div>
+                <div class="status-legend"><span><i class="legend-swatch normal"></i>Normal</span><span><i class="legend-swatch warning"></i>Warning</span><span><i class="legend-swatch critical"></i>Critical</span><span><i class="legend-swatch unavailable"></i>Unavailable</span></div>
+              </article>
+              <div class="twin-inspector">
+                <article class="card"><header class="card-head"><h2 class="card-title">Zone details</h2></header><div id="twin-zone-detail"></div></article>
+                <article id="whatif-panel" class="card hidden simulation-card"><header class="card-head"><h2 class="card-title">Simulate an action</h2></header>
+                  <form id="whatif-form">
+                    <div class="form-group"><label for="whatif-zone">Target zone</label><select id="whatif-zone" class="form-control"></select></div>
+                    <div class="form-group"><label for="whatif-action">HVAC action</label><select id="whatif-action" class="form-control"><option value="">Test readings / thresholds only</option><option value="increase_ventilation">Increase ventilation</option><option value="increase_cooling">Increase cooling</option><option value="increase_heating">Increase heating</option><option value="activate_dehumidifier">Activate dehumidifier</option><option value="activate_humidifier">Activate humidifier</option><option value="reduce_cooling">Reduce cooling</option></select></div>
+                    <div class="form-pair"><div class="form-group"><label for="whatif-sim-metric">Measurement</label><select id="whatif-sim-metric" class="form-control"><option value="">Live readings</option><option value="co2">CO2 (ppm)</option><option value="temperature">Temperature (&deg;C)</option><option value="humidity">Humidity (%)</option></select></div><div class="form-group"><label for="whatif-sim-val">Value (optional)</label><input id="whatif-sim-val" class="form-control" type="number" step="0.1" placeholder="Live value"></div></div>
+                    <div class="form-pair"><div class="form-group"><label for="whatif-warn-hi">Warning high</label><input id="whatif-warn-hi" type="number" step="0.1" class="form-control" placeholder="Current"></div><div class="form-group"><label for="whatif-crit-hi">Critical high</label><input id="whatif-crit-hi" type="number" step="0.1" class="form-control" placeholder="Current"></div></div>
+                    <button type="submit" class="btn btn-sandbox btn-block">Run simulation</button>
+                  </form><div id="whatif-result" class="sim-result-box hidden"></div>
+                </article>
+                <article class="card priority-panel"><header class="card-head"><h2 class="card-title">Zones needing attention</h2></header><div id="twin-priority-list"></div></article>
+              </div>
+            </div>
+          </div>
+          <div id="twin-energy-page" class="energy-page hidden">
+            <div class="energy-chart-grid">
+              <article class="card chart-panel energy-consumption"><header class="card-head"><h2 class="card-title">Energy use and rated power</h2><div class="chart-legend"><span class="chart-legend-item"><i class="chart-dot rose"></i>Est. kWh</span><span class="chart-legend-item"><i class="chart-dot blush"></i>Rated kW</span><span class="chart-legend-item"><i class="chart-dot gold"></i>Runtime (min)</span></div></header><div id="twin-combo-chart" class="chart-space"></div></article>
+              <article class="card chart-panel"><header class="card-head"><h2 class="card-title">Runtime breakdown</h2></header><div id="twin-donut-chart" class="donut-space"></div></article>
+              <article class="card"><header class="card-head"><h2 class="card-title">Estimated energy by zone</h2><span class="muted">kWh</span></header><div id="twin-energy-bars" class="energy-ranking"></div></article>
+              <article class="card"><header class="card-head"><h2 class="card-title">Energy waste</h2></header><div id="twin-waste-list"></div></article>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-alerts" class="dashboard-view{% if initial_view != 'alerts' %} hidden{% endif %}">
+          <div id="alert-summary" class="kpi-grid alert-kpis"></div>
+          <div class="alert-workspace">
+            <article class="card alert-inbox">
+              <header class="card-head"><h2 class="card-title">Alerts</h2><div class="filter-group alert-sort"><button id="sort-alerts-priority" type="button" class="filter-btn active">Priority</button><button id="sort-alerts-recent" type="button" class="filter-btn">Recent</button></div></header>
+              <div class="view-switch alert-filter"><button class="view-option active" data-alert-filter="all">All</button><button class="view-option" data-alert-filter="pending">Pending</button><button class="view-option" data-alert-filter="reviewed">Reviewed</button></div>
+              <div id="alerts-list" class="alert-list"></div>
+            </article>
+            <article class="card alert-detail"><header class="card-head"><h2 class="card-title">Alert details</h2></header><div id="alert-detail"></div></article>
+          </div>
+        </section>
+
+        <section id="view-maintenance" class="dashboard-view{% if initial_view != 'maintenance' %} hidden{% endif %}">
+          <div class="maintenance-layout">
+            <article class="card maintenance-inbox"><header class="card-head"><h2 class="card-title">Incidents</h2></header><div id="incident-list" class="incident-list"></div></article>
+            <article class="card"><header class="card-head"><h2 class="card-title">Incident details</h2></header><div id="incident-detail"></div></article>
+          </div>
+          <article class="card"><header class="card-head"><h2 class="card-title">Maintenance history</h2></header><div class="table-wrap"><table><thead><tr><th>Record</th><th>Zone</th><th>Alert</th><th>Technician</th><th>Work performed</th><th>Status</th><th>Resolved</th><th>Time</th></tr></thead><tbody id="maintenance-table-body"></tbody></table></div></article>
+        </section>
+
+        <section id="view-config" class="dashboard-view{% if initial_view != 'config' %} hidden{% endif %}">
+          <div class="settings-layout">
+            <article class="card settings-zones"><header class="card-head"><h2 class="card-title">Zones <span id="zone-capacity-badge" class="inline-count">0 / 20</span></h2><button id="add-zone-btn" class="text-btn" type="button">+ Add</button></header>
+              <select id="config-zone-select" class="form-control config-zone-mobile" aria-label="Select zone"></select><div id="config-zone-list" class="settings-zone-list"></div>
+            </article>
+            <div class="settings-main">
+              <article class="card settings-power"><header class="card-head"><div><h2 id="config-zone-name" class="card-title">Zone settings</h2><span id="config-zone-floor" class="muted"></span></div></header><div class="setting-power-row"><div><h3>Rated HVAC power</h3><p>Used to estimate energy consumption.</p></div><div class="power-control"><div class="unit-field"><input id="config-zone-power" type="number" min="0.5" max="50" step="0.1" class="form-control" aria-label="Rated HVAC power"><span>kW</span></div><button id="save-zone-power-btn" class="btn btn-coral" type="button">Save</button></div></div></article>
+              <article class="card threshold-panel"><header class="card-head"><h2 class="card-title">Sensor thresholds</h2></header><div id="thresholds-editor"></div></article>
+            </div>
+          </div>
+          <dialog id="add-zone-dialog" class="app-dialog"><div class="dialog-head"><h2>Add zone</h2><button class="icon-btn" id="close-add-zone-btn" type="button" aria-label="Close">&times;</button></div><form id="create-zone-form">
+            <div class="form-pair"><div class="form-group"><label for="new-zone-id">Zone ID</label><input id="new-zone-id" class="form-control" placeholder="Z07" required></div><div class="form-group"><label for="new-zone-floor">Floor</label><input id="new-zone-floor" class="form-control" value="Floor 2" required></div></div>
+            <div class="form-group"><label for="new-zone-name">Zone name</label><input id="new-zone-name" class="form-control" placeholder="Robotics Studio" required></div>
+            <div class="form-group"><label for="new-zone-power">Rated power (kW)</label><input id="new-zone-power" type="number" min="0.5" max="50" step="0.1" class="form-control" value="3.5" required></div>
+            <button type="submit" class="btn btn-coral btn-block">Add zone</button></form></dialog>
+        </section>
+
+        <section id="view-audit" class="dashboard-view{% if initial_view != 'audit' %} hidden{% endif %}">
+          <article class="card simulator-card resident-only"><header class="card-head"><h2 class="card-title">Sensor simulator</h2><div class="adapter-field"><label for="sim-adapter-select">HVAC adapter</label><select id="sim-adapter-select" class="form-control"><option value="simulated">Simulated</option><option value="vendor">Vendor</option></select></div></header>
+            <div class="simulator-grid">
+              <div class="form-group"><label for="sim-zone">Zone</label><select id="sim-zone" class="form-control"></select></div>
+              <div class="form-group"><label for="sim-sensor">Measurement</label><select id="sim-sensor" class="form-control"><option value="co2">CO2 (ppm)</option><option value="temperature">Temperature (&deg;C)</option><option value="humidity">Humidity (%)</option><option value="sound_level">Sound level (dB)</option></select></div>
+              <div class="form-group"><label for="sim-value">Value</label><input id="sim-value" type="number" step="0.1" class="form-control" value="1650"></div>
+              <button id="sim-inject-btn" type="button" class="btn btn-coral">Send reading</button>
+            </div><div class="action-row"><button id="sim-dropout-btn" type="button" class="btn btn-soft">Simulate missed readings</button><button id="sim-restore-btn" type="button" class="btn btn-soft">Restore sensor</button><button id="sim-tick-btn" type="button" class="btn btn-soft">Send normal readings</button></div>
+          </article>
+          <article class="card audit-card"><header class="card-head"><h2 class="card-title">Audit log</h2></header><div class="table-wrap"><table><thead><tr><th>Time</th><th>Event</th><th>Actor</th><th>Zone</th><th>Action</th><th>Result</th></tr></thead><tbody id="audit-table-body"></tbody></table></div></article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <!-- ZONE DETAIL DRAWER -->
+  <div id="zone-drawer-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-zone-title">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--zs-border);">
+        <div><h2 id="drawer-zone-title" style="margin:0;">Zone</h2><div id="drawer-zone-sub" style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div></div>
+        <button id="close-drawer-btn" class="btn btn-soft btn-sm">Close</button>
+      </div>
+      <div id="drawer-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="/static/app.js?v=11"></script></body></html>

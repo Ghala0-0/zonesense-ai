@@ -1,0 +1,23 @@
+1
+00:00:00,250 --> 00:00:04,072
+This is ZoneSense. Know your building, room by room.
+
+2
+00:00:04,300 --> 00:00:08,818
+Explore live room sensors, then jump into the command dashboard.
+
+3
+00:00:08,400 --> 00:00:13,134
+Track building comfort, air quality, and thermal balance at a glance.
+
+4
+00:00:13,000 --> 00:00:18,502
+Test HVAC changes safely in the 2D digital twin before touching live controls.
+
+5
+00:00:18,600 --> 00:00:23,214
+Switch to energy analytics to spot runtime waste and peak power draw.
+
+6
+00:00:23,300 --> 00:00:28,010
+Approve smart alerts in one click and run calmer, smarter buildings.

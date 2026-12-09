@@ -1,0 +1,17 @@
+ZoneSense Windows quick start
+
+1. Extract the entire ZIP. Install 64-bit Python 3.12 if needed.
+   Windows downloads: https://www.python.org/downloads/windows/
+2. Double-click START.bat in the extracted folder.
+3. Open the address printed in the terminal, usually http://127.0.0.1:5000/.
+4. Click Dashboard and select a demo account.
+
+Building Resident: resident / resident123
+HVAC Technician: technician / tech123
+
+Try AI Insights and choose Z02 with CO2 to see a forecast and recommendation.
+ZoneSense creates its own database. The included dependency wheels support
+offline setup once 64-bit Python 3.12 is installed.
+
+Keep the terminal open while using ZoneSense. Press Ctrl+C to stop it.
+See README.md for other setup options and a description of each feature.

@@ -1,0 +1,15 @@
+[project]
+name = "zonesense"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "Flask==3.1.3",
+    "SQLAlchemy==2.0.58",
+    "Werkzeug==3.1.9",
+    "psycopg2-binary==2.9.10",
+    "python-dotenv==1.2.4",
+    "waitress==3.0.2",
+]
+
+[tool.vercel]
+entrypoint = "run:app"

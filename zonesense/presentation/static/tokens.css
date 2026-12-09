@@ -1,0 +1,61 @@
+/* ZoneSense — Architectural Building Telemetry Design Tokens (8pt grid, WCAG AA) */
+:root {
+  /* Core Surfaces & Brand Anchors */
+  --zs-bg: #f7f5f8;
+  --zs-surface: #ffffff;
+  --zs-surface-soft: #faf7fb;
+  --zs-plum: #3b0e3e;
+  --zs-plum-hover: #4e1552;
+  --zs-plum-soft: #f5ebf6;
+
+  /* Ink & Borders */
+  --zs-ink: #1e1320;
+  --zs-ink-2: #524354;
+  --zs-ink-muted: #78677b;
+  --zs-border: #ebe4ed;
+  --zs-border-strong: #d9cde0;
+
+  /* Primary Action Accent */
+  --zs-coral: #e13c6c;
+  --zs-coral-hover: #c92b5a;
+  --zs-coral-soft: #fdebf0;
+
+  /* Sandbox Simulation Accent (NFR14 — unmistakably distinct from live control) */
+  --zs-sandbox: #0f766e;
+  --zs-sandbox-hover: #0d625c;
+  --zs-sandbox-bg: #f0fdfa;
+  --zs-sandbox-border: #99f6e4;
+
+  /* Energy & Waste Diagnostics (FR24) */
+  --zs-energy: #0369a1;
+  --zs-energy-bg: #f0f9ff;
+  --zs-waste: #c2410c;
+  --zs-waste-bg: #fff7ed;
+  --zs-waste-border: #fed7aa;
+
+  /* 4 Canonical Zone Statuses (FR6 & NFR9 — WCAG AA contrast) */
+  --zs-normal: #047857;
+  --zs-normal-bg: #ecfdf5;
+  --zs-normal-border: #a7f3d0;
+  --zs-warning: #b45309;
+  --zs-warning-bg: #fffbeb;
+  --zs-warning-border: #fde68a;
+  --zs-critical: #be123c;
+  --zs-critical-bg: #fff1f2;
+  --zs-critical-border: #fecdd3;
+  --zs-unavailable: #645468;
+  --zs-unavailable-bg: #f3eff5;
+  --zs-unavailable-border: #ded5e2;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Radii & Elevation */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --shadow-xs: 0 1px 2px rgba(59, 14, 62, 0.04);
+  --shadow-sm: 0 4px 16px rgba(59, 14, 62, 0.05), 0 1px 3px rgba(59, 14, 62, 0.03);
+  --shadow-lg: 0 20px 48px rgba(30, 19, 32, 0.14);
+}

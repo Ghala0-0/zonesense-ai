@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!requirements.txt
+!requirements-postgres.txt
+!run.py
+!zonesense/
+!zonesense/**
+**/__pycache__/
+**/*.pyc

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcf9f3">
+  <title>Sign in | ZoneSense</title>
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/fonts.css">
+  <link rel="stylesheet" href="/static/auth.css?v=12">
+</head>
+<body class="login-page">
+  <a class="skip-link" href="#login-form">Skip to sign in</a>
+  <main class="auth-shell">
+    <aside class="auth-showcase" aria-label="ZoneSense overview">
+      <img class="auth-showcase-photo" src="/static/architecture/atrium.webp" width="1672" height="941" alt="Sunlit contemporary campus atrium" fetchpriority="high" decoding="async">
+      <div class="auth-showcase-scrim" aria-hidden="true"></div>
+      <a class="living-brand" href="/" aria-label="ZoneSense home">
+        <img src="/static/logo.svg" alt="" width="40" height="40">
+        <span>ZoneSense<span class="brand-accent">.</span></span>
+      </a>
+      <div class="auth-showcase-copy">
+        <h2>Know your building.<br><em>Room by room.</em></h2>
+        <p>Monitor indoor climate across every zone, review HVAC proposals before execution, and test changes safely in the digital twin.</p>
+        <div class="auth-metrics" aria-label="Platform capabilities">
+          <div><strong>20</strong><span>Monitored zones</span></div>
+          <div><strong>4</strong><span>Sensor streams</span></div>
+          <div><strong>100%</strong><span>Human-approved</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="auth-panel" aria-labelledby="auth-title">
+      <div class="auth-mobile-bar">
+        <a class="living-brand" href="/" aria-label="ZoneSense home">
+          <img src="/static/logo.svg" alt="" width="36" height="36">
+          <span>ZoneSense<span class="brand-accent">.</span></span>
+        </a>
+      </div>
+
+      <div class="auth-card">
+        <a class="auth-back" href="/"><span aria-hidden="true">&#8592;</span> Back to home</a>
+        <header class="auth-header">
+          <h1 id="auth-title">Sign <em>in</em></h1>
+          <p>Enter your ZoneSense credentials or use a demo role to open the operational console.</p>
+        </header>
+
+        <form id="login-form">
+          <div id="login-error" class="error-banner hidden" role="alert"></div>
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input id="login-username" class="form-control" autocomplete="username" placeholder="resident or technician" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="password-wrap">
+              <input id="login-password" type="password" class="form-control" autocomplete="current-password" placeholder="Enter your password" required>
+              <button type="button" id="password-toggle" class="password-toggle" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="auth-submit">
+            <span class="auth-submit-label">Sign in</span>
+            <span class="auth-submit-arrow" aria-hidden="true">&#8599;</span>
+          </button>
+        </form>
+
+        <div class="demo-divider"><span>Demo accounts</span></div>
+        <div class="role-quick-grid">
+          <button type="button" class="role-quick-btn" data-fill-user="resident" data-fill-pass="resident123">
+            <span class="role-quick-top"><strong>Building resident</strong><span class="role-quick-arrow" aria-hidden="true">&#8599;</span></span>
+            <span class="role-quick-desc">Zones, thresholds &amp; HVAC approvals</span>
+          </button>
+          <button type="button" class="role-quick-btn" data-fill-user="technician" data-fill-pass="tech123">
+            <span class="role-quick-top"><strong>HVAC technician</strong><span class="role-quick-arrow" aria-hidden="true">&#8599;</span></span>
+            <span class="role-quick-desc">Incidents, diagnostics &amp; maintenance</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="auth-footnote">Role-based access &middot; Salted PBKDF2-SHA256 authentication</p>
+    </section>
+  </main>
+  <script src="/static/login.js?v=13"></script>
+</body>
+</html>
